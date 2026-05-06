@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ui-bg text-soft-dark font-inter antialiased selection:bg-primary/20;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2.5 rounded-lg font-semibold 
+           hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20 
+           active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-secondary-dark px-6 py-2.5 rounded-lg font-semibold border border-border-color
+           hover:bg-secondary-light hover:border-secondary hover:shadow-sm 
+           active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg font-medium text-secondary hover:bg-secondary-light hover:text-secondary-dark transition-all duration-200;
+  }
+  
+  .card-professional {
+    @apply bg-white rounded-xl shadow-sm border border-border-color p-6 
+           hover:shadow-md hover:border-primary/20 
+           transition-all duration-300;
+  }
+
+  .card-interactive {
+    @apply card-professional hover:-translate-y-1 cursor-pointer;
+  }
+
+  .glass-header {
+    @apply bg-white/80 backdrop-blur-md border-b border-border-color sticky top-0 z-40;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white border border-border-color rounded-lg 
+           focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary 
+           placeholder:text-slate-400 text-sm transition-all duration-300;
+  }
+  
+  .label-standard {
+    @apply block text-sm font-semibold text-secondary-dark mb-1.5 ml-0.5;
+  }
+
+  .gradient-text-indigo {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-dark;
+  }
+
+  .status-badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .status-badge-primary {
+    @apply status-badge bg-primary/10 text-primary border border-primary/20;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-ui-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4 {
+  @apply font-outfit tracking-tight text-soft-dark;
+}
+
